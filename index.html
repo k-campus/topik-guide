@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Your TOPIK Level — K-campus TOPIK Guide</title>
+<meta name="description" content="Answer 4 quick questions and get personalized TOPIK study resources from real international students at K-campus.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fff;color:#1a1a1a;line-height:1.5}
+.page{max-width:640px;margin:0 auto;padding:2.5rem 1.5rem}
+.kc-header{display:flex;align-items:center;gap:8px;margin-bottom:2.5rem}
+.kc-logo{font-size:15px;font-weight:600;color:#1a1a1a;letter-spacing:-.3px}
+.kc-logo span{color:#1D9E75}
+.hero-label{font-size:11px;font-weight:600;color:#1D9E75;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.hero-title{font-size:24px;font-weight:600;color:#1a1a1a;line-height:1.3;margin-bottom:8px}
+.hero-sub{font-size:15px;color:#666;margin-bottom:2rem}
+.prog-wrap{margin-bottom:2rem}
+.prog-bar{height:3px;background:#f0f0f0;border-radius:2px}
+.prog-fill{height:3px;background:#1D9E75;border-radius:2px;transition:width .35s ease}
+.prog-label{font-size:12px;color:#999;margin-top:6px}
+.step{display:none}
+.step.active{display:block}
+.q-text{font-size:18px;font-weight:600;color:#1a1a1a;margin-bottom:1.5rem;line-height:1.4}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt-btn{display:flex;align-items:flex-start;gap:14px;padding:16px;border:1px solid #e8e8e8;border-radius:10px;background:#fff;cursor:pointer;text-align:left;width:100%;transition:border-color .15s,background .15s}
+.opt-btn:hover{border-color:#1D9E75;background:#f8fdf9}
+.opt-btn.selected{border-color:#1D9E75;background:#f0fbf6}
+.opt-key{width:30px;height:30px;border-radius:50%;border:1px solid #e0e0e0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#888;flex-shrink:0}
+.opt-btn.selected .opt-key{background:#1D9E75;color:#fff;border-color:#1D9E75}
+.opt-main{font-size:15px;font-weight:500;color:#1a1a1a;margin-bottom:2px}
+.opt-sub{font-size:13px;color:#888}
+.nav{display:flex;justify-content:flex-end;margin-top:1.75rem}
+.btn{padding:11px 26px;border-radius:8px;border:1px solid #d0d0d0;background:#fff;font-size:14px;font-weight:600;color:#1a1a1a;cursor:pointer;transition:all .15s}
+.btn:hover{background:#f5f5f5}
+.btn.primary{background:#1D9E75;border-color:#1D9E75;color:#fff}
+.btn.primary:hover{background:#0F6E56}
+.btn:disabled{opacity:.3;cursor:default;pointer-events:none}
+.result-badge{display:inline-flex;align-items:center;padding:5px 14px;border-radius:99px;font-size:13px;font-weight:600;margin-bottom:14px}
+.result-title{font-size:20px;font-weight:600;color:#1a1a1a;margin-bottom:8px;line-height:1.35}
+.result-desc{font-size:14px;color:#555;line-height:1.65;margin-bottom:2rem}
+.sec-label{font-size:11px;font-weight:600;color:#999;letter-spacing:.07em;text-transform:uppercase;margin-bottom:12px}
+.cards{display:flex;flex-direction:column;gap:10px;margin-bottom:2rem}
+.card{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:1px solid #e8e8e8;border-radius:10px;background:#fff;text-decoration:none;color:inherit;transition:border-color .15s}
+.card:hover{border-color:#1D9E75}
+.card-badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;flex-shrink:0;margin-top:2px;letter-spacing:.04em}
+.b-review{background:#f0fbf6;color:#0F6E56}
+.b-news{background:#eaf3fd;color:#1558a0}
+.b-guide{background:#fef5e8;color:#8a5200}
+.card-title{font-size:14px;font-weight:600;color:#1a1a1a;line-height:1.4;margin-bottom:3px}
+.card-author{font-size:12px;color:#999}
+.card-arrow{font-size:18px;color:#ccc;align-self:center;margin-left:auto;flex-shrink:0}
+.cta-box{padding:20px;border:1px solid #e8e8e8;border-radius:12px;background:#f9f9f9;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:1.5rem}
+.cta-title{font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:3px}
+.cta-sub{font-size:13px;color:#888}
+.btn-join{padding:11px 22px;border-radius:8px;background:#1D9E75;border:none;color:#fff;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.btn-join:hover{background:#0F6E56}
+.restart-wrap{text-align:center}
+.restart{font-size:13px;color:#999;cursor:pointer;text-decoration:underline;text-underline-offset:3px;background:none;border:none;padding:0}
+.restart:hover{color:#555}
+@media(max-width:520px){
+  .cta-box{flex-direction:column;align-items:flex-start}
+  .hero-title{font-size:20px}
+  .q-text{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="kc-header">
+    <div class="kc-logo">K<span>—</span>campus</div>
+  </div>
+
+  <div class="hero-label">K-campus TOPIK Guide</div>
+  <div class="hero-title">Find your TOPIK level</div>
+  <div class="hero-sub">4 quick questions — get study resources that match where you are right now.</div>
+
+  <div class="prog-wrap">
+    <div class="prog-bar"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+    <div class="prog-label" id="prog-label">Question 1 of 4</div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="step active" id="s0">
+    <div class="q-text">How long have you been studying Korean?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="pick(0,0)"><div class="opt-key">A</div><div><div class="opt-main">Just started (under 6 months)</div></div></button>
+      <button class="opt-btn" onclick="pick(0,1)"><div class="opt-key">B</div><div><div class="opt-main">6 months – 1 year</div></div></button>
+      <button class="opt-btn" onclick="pick(0,2)"><div class="opt-key">C</div><div><div class="opt-main">1 – 2 years</div></div></button>
+      <button class="opt-btn" onclick="pick(0,3)"><div class="opt-key">D</div><div><div class="opt-main">More than 2 years</div></div></button>
+    </div>
+    <div class="nav"><button class="btn primary" id="n0" disabled onclick="goTo(1)">Next →</button></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="step" id="s1">
+    <div class="q-text">Can you read a Korean news article?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="pick(1,0)"><div class="opt-key">A</div><div><div class="opt-main">Not yet — still learning Korean</div></div></button>
+      <button class="opt-btn" onclick="pick(1,1)"><div class="opt-key">B</div><div><div class="opt-main">Slowly, with a dictionary</div></div></button>
+      <button class="opt-btn" onclick="pick(1,2)"><div class="opt-key">C</div><div><div class="opt-main">Most of it, but miss some vocabulary</div></div></button>
+      <button class="opt-btn" onclick="pick(1,3)"><div class="opt-key">D</div><div><div class="opt-main">Pretty comfortably</div></div></button>
+    </div>
+    <div class="nav"><button class="btn" onclick="goTo(0)">← Back</button><button class="btn primary" id="n1" disabled onclick="goTo(2)">Next →</button></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="step" id="s2">
+    <div class="q-text">What's your TOPIK target level?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="pick(2,0)"><div class="opt-key">A</div><div><div class="opt-main">TOPIK I — Level 1 or 2</div><div class="opt-sub">Basic survival Korean</div></div></button>
+      <button class="opt-btn" onclick="pick(2,1)"><div class="opt-key">B</div><div><div class="opt-main">TOPIK II — Level 3 or 4</div><div class="opt-sub">University admission or general use</div></div></button>
+      <button class="opt-btn" onclick="pick(2,2)"><div class="opt-key">C</div><div><div class="opt-main">TOPIK II — Level 5 or 6</div><div class="opt-sub">Professional use</div></div></button>
+      <button class="opt-btn" onclick="pick(2,3)"><div class="opt-key">D</div><div><div class="opt-main">Not sure yet — just exploring</div></div></button>
+    </div>
+    <div class="nav"><button class="btn" onclick="goTo(1)">← Back</button><button class="btn primary" id="n2" disabled onclick="goTo(3)">Next →</button></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="step" id="s3">
+    <div class="q-text">What's your biggest challenge right now?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="pick(3,0)"><div class="opt-key">A</div><div><div class="opt-main">I don't know where to start</div></div></button>
+      <button class="opt-btn" onclick="pick(3,1)"><div class="opt-key">B</div><div><div class="opt-main">Vocabulary and grammar feels overwhelming</div></div></button>
+      <button class="opt-btn" onclick="pick(3,2)"><div class="opt-key">C</div><div><div class="opt-main">The writing section (쓰기) is really hard</div></div></button>
+      <button class="opt-btn" onclick="pick(3,3)"><div class="opt-key">D</div><div><div class="opt-main">Staying motivated and consistent</div></div></button>
+    </div>
+    <div class="nav"><button class="btn" onclick="goTo(2)">← Back</button><button class="btn primary" id="n3" disabled onclick="showResult()">See my results →</button></div>
+  </div>
+
+  <!-- Result -->
+  <div class="step" id="sResult">
+    <div id="rHeader"></div>
+    <div class="sec-label">Recommended reads for you</div>
+    <div class="cards" id="rCards"></div>
+    <div class="cta-box">
+      <div>
+        <div class="cta-title">Want more TOPIK resources?</div>
+        <div class="cta-sub">Join K-campus — free for international students</div>
+      </div>
+      <button class="btn-join" onclick="window.location.href='https://kcampus.kr/ko/auth/register'">Sign up now</button>
+    </div>
+    <div class="restart-wrap">
+      <a href="https://kcampus.kr/ko/real-life-reviews/list/17" target="_blank" style="display:block;font-size:13px;color:#1D9E75;text-decoration:none;margin-bottom:12px;">See all real-life reviews from international students →</a>
+      <button class="restart" onclick="restart()">Start over</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var answers=[null,null,null,null];
+var results={
+  beginner:{
+    badge:'Beginner track',badgeColor:'#f0fbf6',badgeText:'#0F6E56',
+    title:"You're at the starting line — that's a great place to be",
+    desc:"Focus on building solid Hangul and basic vocabulary first. TOPIK I (Level 1–2) is your near-term goal. These reads from fellow students will show you exactly what worked for them.",
+    contents:[
+      {type:'review',label:'Review',title:'How to prepare for TOPIK?',author:'ms.asadullayeva',url:'https://kcampus.kr/ko/real-life-reviews/How-to-prepare-for-TOPIK-2233'},
+      {type:'review',label:'Review',title:'How I study for the TOPIK exam (my tips and recommendations)',author:'milenamoraisabreu',url:'https://kcampus.kr/ko/real-life-reviews/How-I-study-for-the-TOPIK-exam-(my-tips-and-recommendations)-9631'},
+      {type:'review',label:'Review',title:'Your guide to TOPIK in 2026 (dates and tips!)',author:'Editor_Doni',url:'https://kcampus.kr/ko/real-life-reviews/Your-Guide-to-TOPIK-in-2026-(Dates-and-tips!)-8681'},
+      {type:'review',label:'Review',title:'Free TOPIK classes you can sign up for',author:'Editor TH',url:'https://kcampus.kr/ko/real-life-reviews/Free-TOPIK-classes-you-can-sign-up-for-6422'},
+      {type:'review',label:'Review',title:'Tips and tricks signing up for TOPIK in Seoul',author:'LauraS',url:'https://kcampus.kr/ko/real-life-reviews/Tips-and-Tricks-signing-up-for-TOPIK-in-Seoul-2011'},
+      {type:'review',label:'Review',title:'TOPIK study resources',author:'LauraS',url:'https://kcampus.kr/ko/real-life-reviews/TOPIK-Study-Resources-1959'},
+      {type:'review',label:'Review',title:'My post-pandemic TOPIK experience in Korea',author:'itspiaseason',url:'https://kcampus.kr/ko/real-life-reviews/My-Post-Pandemic-TOPIK-Experience-in-Korea-1194'}
+    ]
+  },
+  intermediate:{
+    badge:'Intermediate track',badgeColor:'#eaf3fd',badgeText:'#1558a0',
+    title:"You're in the thick of it — TOPIK II Level 3–4 is within reach",
+    desc:"You have a foundation — now it's about test strategy and closing weak spots. See how other international students made the jump to TOPIK II.",
+    contents:[
+      {type:'review',label:'Review',title:'My TOPIK II preparation as an English track student',author:'nozigulnn',url:'https://kcampus.kr/ko/real-life-reviews/My-TOPIK-II-Preparation-as-an-English-Track-Student-9626'},
+      {type:'review',label:'Review',title:'How I got TOPIK 4 in less than a year (starting from zero)',author:'MillyGuardado',url:'https://kcampus.kr/ko/real-life-reviews/How-I-Got-TOPIK-4-in-Less-Than-a-Year-(Starting-from-Zero).-6678'},
+      {type:'review',label:'Review',title:'My experience learning Korean in Malaysia through TOPIK classes',author:'afaye0806',url:'https://kcampus.kr/ko/real-life-reviews/My-Experience-Learning-Korean-in-Malaysia-Through-TOPIK-Classes-8751'},
+      {type:'review',label:'Review',title:'Preparing for TOPIK in Korea without burning out',author:'Akbi',url:'https://kcampus.kr/ko/real-life-reviews/Preparing-for-TOPIK-in-Korea-Without-Burning-Out-9613'},
+      {type:'review',label:'Review',title:'TOPIK Speaking: how to prepare?',author:'farhana',url:'https://kcampus.kr/ko/real-life-reviews/TOPIK-Speaking---How-to-prepare-4803'},
+      {type:'review',label:'Review',title:'Beyond memorization: how to actually succeed in TOPIK',author:'K-campus',url:'https://kcampus.kr/ko/real-life-reviews/beyond-memorization--how-to-actually-succeed-in-topik-9691'}
+    ]
+  },
+  advanced:{
+    badge:'Advanced track',badgeColor:'#f3f0fe',badgeText:'#4a3fb5',
+    title:"You're going for Level 5 or 6 — here's how others did it",
+    desc:"At this stage it's about fine-tuning your writing and reading speed under exam conditions. Learn directly from students who scored at the very top.",
+    contents:[
+      {type:'news',label:'News',title:'Students who received TOPIK Level 6 give advice on how to earn the highest score',author:'K-campus News',url:'https://kcampus.kr/ko/news/students-who-received-a-topik-level-6-give-advice-on-how-to-earn-the-highest-score-9571'},
+      {type:'review',label:'Review',title:'How I jumped from Level 3 to TOPIK Level 6 in just 4 months',author:'tutu&noe',url:'https://kcampus.kr/ko/real-life-reviews/How-I-Jumped-from-Level-3-to-TOPIK-Level-6-in-Just-4-Months-(Seriously!)-7142'},
+      {type:'review',label:'Review',title:'How I got TOPIK 6 without being fluent in Korean',author:'SuZiXuan',url:'https://kcampus.kr/ko/real-life-reviews/How-I-Got-TOPIK-6-Without-Being-Fluent-in-Korean-6650'},
+      {type:'review',label:'Review',title:'Practice Korean & get TOPIK Level 6 on my first try within just a month?',author:'tootooh',url:'https://kcampus.kr/ko/real-life-reviews/Practice-Korean-and-get-TOPIK-Level-6-on-my-first-try-within-just-a-month-6704'},
+      {type:'review',label:'Review',title:'Studying for TOPIK: how to reach Level 6!',author:'evalia',url:'https://kcampus.kr/ko/real-life-reviews/Studying-for-TOPIK--How-to-reach-Level-6!-9540'},
+      {type:'review',label:'Review',title:'Getting TOPIK 5 in less than 3 months? You can do it!',author:'karina.letheia',url:'https://kcampus.kr/ko/real-life-reviews/Getting-TOPIK-5-in-less-than-3-months-You-can-do-it!-9602'},
+      {type:'review',label:'Review',title:'Passing TOPIK Level 5 in 14 days... survival tips on the impossible',author:'jolilin',url:'https://kcampus.kr/ko/real-life-reviews/Passing-TOPIK-Level-5-in-14-Days...-Survival-Tips-on-the-Impossible-5998'},
+      {type:'review',label:'Review',title:'Topik 5 level in just 2 months? Sounds like a scam. Here is the truth.',author:'Lolopipi',url:'https://kcampus.kr/ko/real-life-reviews/Topik-5-level-in-just-2-months-Sounds-like-a-scam.-Here-is-the-truth.-9577'},
+      {type:'review',label:'Review',title:'From zero to TOPIK 5 in less than a year: study like you\'re in a Korean language institute',author:'natasyaxth',url:'https://kcampus.kr/ko/real-life-reviews/From-Zero-to-TOPIK-5-in-Less-Than-a-Year--Study-Like-You-re-in-a-Korean-Language-Institute-6691'}
+    ]
+  }
+};
+function pick(q,a){
+  answers[q]=a;
+  var btns=document.querySelectorAll('#s'+q+' .opt-btn');
+  btns.forEach(function(b){b.classList.remove('selected');});
+  btns[a].classList.add('selected');
+  document.getElementById('n'+q).disabled=false;
+}
+function goTo(step){
+  document.querySelectorAll('.step').forEach(function(s){s.classList.remove('active');});
+  document.getElementById('s'+step).classList.add('active');
+  var labels=['Question 1 of 4','Question 2 of 4','Question 3 of 4','Question 4 of 4','Done'];
+  document.getElementById('prog-label').textContent=labels[step];
+  document.getElementById('prog').style.width=Math.round((step/4)*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showResult(){
+  var score=0;
+  if(answers[0]!==null)score+=answers[0]*0.5;
+  if(answers[1]!==null)score+=answers[1]*2;
+  if(answers[2]!==null)score+=Math.min(answers[2],2)*1.5;
+  var key=score<=3?'beginner':score<=6?'intermediate':'advanced';
+  var r=results[key];
+  document.getElementById('rHeader').innerHTML=
+    '<div class="result-badge" style="background:'+r.badgeColor+';color:'+r.badgeText+'">'+r.badge+'</div>'+
+    '<div class="result-title">'+r.title+'</div>'+
+    '<div class="result-desc">'+r.desc+'</div>';
+  document.getElementById('rCards').innerHTML=r.contents.map(function(c){
+    var cls=c.type==='news'?'b-news':c.type==='guide'?'b-guide':'b-review';
+    return '<a class="card" href="'+c.url+'" target="_blank">'+
+      '<span class="card-badge '+cls+'">'+c.label+'</span>'+
+      '<div><div class="card-title">'+c.title+'</div><div class="card-author">'+c.author+'</div></div>'+
+      '<span class="card-arrow">›</span></a>';
+  }).join('');
+  document.querySelectorAll('.step').forEach(function(s){s.classList.remove('active');});
+  document.getElementById('sResult').classList.add('active');
+  document.getElementById('prog').style.width='100%';
+  document.getElementById('prog-label').textContent='Done';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function restart(){
+  answers=[null,null,null,null];
+  document.querySelectorAll('.opt-btn').forEach(function(b){b.classList.remove('selected');});
+  ['n0','n1','n2','n3'].forEach(function(id){document.getElementById(id).disabled=true;});
+  goTo(0);
+  document.getElementById('prog').style.width='0%';
+  document.getElementById('prog-label').textContent='Question 1 of 4';
+}
+</script>
+</body>
+</html>
